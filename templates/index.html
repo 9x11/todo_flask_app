@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>To‑Do List</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>📝 To‑Do List</h1>
+      <form class="search" method="get" action="/">
+        <input type="text" name="q" placeholder="Search..." value="{{ q or '' }}">
+        <select name="sort" onchange="this.form.submit()">
+          <option value="created_at_desc" {{ 'selected' if sort=='created_at_desc' else '' }}>Newest</option>
+          <option value="created_at_asc" {{ 'selected' if sort=='created_at_asc' else '' }}>Oldest</option>
+          <option value="priority" {{ 'selected' if sort=='priority' else '' }}>Priority</option>
+          <option value="due" {{ 'selected' if sort=='due' else '' }}>Due date</option>
+        </select>
+        <button type="submit">Filter</button>
+      </form>
+      <div class="stats">
+        <span>All: {{ counts.all }}</span>
+        <span>Open: {{ counts.open }}</span>
+        <span>Done: {{ counts.done }}</span>
+      </div>
+      {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <ul class="flash">
+        {% for category, message in messages %}
+          <li class="{{ category }}">{{ message }}</li>
+        {% endfor %}
+        </ul>
+      {% endif %}
+      {% endwith %}
+    </header>
+
+    <section class="new-task">
+      <h2>Add task</h2>
+      <form method="post" action="/add">
+        <input name="title" placeholder="Task title" required>
+        <input name="notes" placeholder="Notes (optional)">
+        <div class="row">
+          <label>Priority
+            <select name="priority">
+              <option>Low</option>
+              <option selected>Medium</option>
+              <option>High</option>
+            </select>
+          </label>
+          <label>Due
+            <input type="date" name="due">
+          </label>
+          <button type="submit">Add</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="tasks">
+      {% if tasks %}
+        <ul>
+        {% for t in tasks %}
+          <li class="task {{ 'done' if t.done else '' }}">
+            <div class="main">
+              <form method="post" action="/toggle/{{ t.id }}">
+                <button title="Toggle done">{{ '✅' if t.done else '⬜' }}</button>
+              </form>
+              <div class="content">
+                <div class="title">{{ t.title }}</div>
+                {% if t.notes %}<div class="notes">{{ t.notes }}</div>{% endif %}
+                <div class="meta">
+                  <span class="pill {{ t.priority|lower }}">Priority: {{ t.priority }}</span>
+                  {% if t.due %}<span class="pill">Due: {{ t.due.strftime('%Y-%m-%d') }}</span>{% endif %}
+                </div>
+              </div>
+            </div>
+            <details>
+              <summary>Edit</summary>
+              <form method="post" action="/edit/{{ t.id }}" class="edit-form">
+                <input name="title" value="{{ t.title }}" required>
+                <input name="notes" value="{{ t.notes or '' }}">
+                <div class="row">
+                  <label>Priority
+                    <select name="priority">
+                      <option {{ 'selected' if t.priority=='Low' else '' }}>Low</option>
+                      <option {{ 'selected' if t.priority=='Medium' else '' }}>Medium</option>
+                      <option {{ 'selected' if t.priority=='High' else '' }}>High</option>
+                    </select>
+                  </label>
+                  <label>Due
+                    <input type="date" name="due" value="{{ t.due.strftime('%Y-%m-%d') if t.due else '' }}">
+                  </label>
+                  <button type="submit">Save</button>
+                </div>
+              </form>
+              <form method="post" action="/delete/{{ t.id }}">
+                <button class="danger" onclick="return confirm('Delete this task?')">Delete</button>
+              </form>
+            </details>
+          </li>
+        {% endfor %}
+        </ul>
+      {% else %}
+        <p class="empty">No tasks yet. Add your first task above.</p>
+      {% endif %}
+    </section>
+  </div>
+</body>
+</html>

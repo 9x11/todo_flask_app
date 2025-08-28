@@ -1,0 +1,36 @@
+* { box-sizing: border-box; }
+body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol"; margin: 0; }
+.container { max-width: 900px; margin: 0 auto; padding: 20px; }
+header h1 { margin: 0 0 10px; }
+.search { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.search input[type=text] { flex: 1; padding: 8px 10px; border: 1px solid #ddd; border-radius: 8px; }
+.search select, .search button { padding: 8px 10px; border: 1px solid #ddd; border-radius: 8px; background: #f8f8f8; cursor: pointer; }
+.stats { margin: 10px 0; display: flex; gap: 16px; font-size: 14px; color: #444; }
+.flash { list-style: none; padding: 0; margin: 10px 0; }
+.flash li { padding: 8px 10px; border-radius: 8px; }
+.flash li.ok { background: #e8f5e9; }
+.flash li.error { background: #ffebee; }
+
+.new-task { background: #fafafa; border: 1px solid #eee; padding: 14px; border-radius: 12px; margin-top: 10px; }
+.new-task h2 { margin: 0 0 8px; }
+.new-task input, .new-task select, .new-task button { padding: 8px 10px; border: 1px solid #ddd; border-radius: 8px; }
+.new-task .row { display: flex; gap: 8px; align-items: center; margin-top: 8px; flex-wrap: wrap; }
+.new-task label { display: flex; align-items: center; gap: 6px; }
+
+.tasks ul { list-style: none; padding: 0; }
+.task { display: block; border: 1px solid #eee; border-radius: 12px; padding: 10px; margin-top: 12px; background: white; }
+.task.done { opacity: 0.65; }
+.task .main { display: flex; gap: 10px; align-items: flex-start; }
+.task .main form button { border: none; background: none; font-size: 22px; cursor: pointer; }
+.task .content { flex: 1; }
+.task .title { font-weight: 600; }
+.task .notes { color: #555; margin-top: 2px; }
+.task details { margin-top: 8px; }
+.task .edit-form input, .task .edit-form select { padding: 6px 8px; border: 1px solid #ddd; border-radius: 8px; }
+.task .edit-form .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 8px; }
+.task .danger { background: #fee; border: 1px solid #f99; border-radius: 8px; padding: 6px 10px; cursor: pointer; }
+.pill { display: inline-block; padding: 2px 8px; border-radius: 999px; background: #f0f0f0; font-size: 12px; margin-right: 6px; }
+.pill.low { background: #eef7ff; }
+.pill.medium { background: #f6f1ff; }
+.pill.high { background: #fff0f0; }
+.empty { color: #555; }
